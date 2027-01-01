@@ -5,16 +5,12 @@ import InputLabel from '@mui/material/InputLabel';
 import Stack from '@mui/material/Stack';
 import ToggleButton from '@mui/material/ToggleButton';
 import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
-import { DateTimePicker, LocalizationProvider } from '@mui/x-date-pickers';
-import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
-import dayjs, { type Dayjs } from 'dayjs';
 import { Mirror, Rotation } from 'gb-image-decoder';
-import { fromCreationDate, toCreationDate, type ImageMetadata, type RGBNHashes } from 'gb-printer-schemas';
+import { type ImageMetadata, type RGBNHashes } from 'gb-printer-schemas';
 import { useTranslations } from 'next-intl';
-import React, { useEffect, useState } from 'react';
-import { useSettingsStore } from '@/stores/stores';
+import React from 'react';
+import CreationDatePicker from '@/components/CreationDatePicker';
 import MetaTable from '../MetaTable';
-import MuiCleanThemeProvider from '../MuiCleanThemeProvider';
 
 interface Props {
   hash: string;
@@ -52,28 +48,7 @@ function ImageMeta({
   updateRotation,
   updateMirror,
 }: Props) {
-  const { preferredLocale } = useSettingsStore();
   const t = useTranslations('ImageMeta');
-
-  const [locale, setLocale] = useState<string | undefined>(undefined);
-
-  useEffect(() => {
-    (async () => {
-      const localeImport = preferredLocale.toLowerCase();
-      try {
-        await import((`dayjs/locale/${localeImport}.js`));
-        setLocale(localeImport);
-      } catch {
-        try {
-          const fallbackLocaleImport = localeImport.split('-')[0];
-          await import((`dayjs/locale/${fallbackLocaleImport}.js`));
-          setLocale(fallbackLocaleImport);
-        } catch {
-          setLocale(undefined);
-        }
-      }
-    })();
-  }, [preferredLocale]);
 
   return (
     <Stack
@@ -82,21 +57,11 @@ function ImageMeta({
         gap: 4,
       }}
     >
-      <MuiCleanThemeProvider>
-        <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale={locale}>
-          <DateTimePicker
-            label={t('dateTime')}
-            closeOnSelect={false}
-            views={['year', 'month', 'day', 'hours', 'minutes', 'seconds']}
-            value={created ? dayjs(fromCreationDate(created)) : undefined}
-            onChange={(newDate: Dayjs | null) => {
-              if (newDate) {
-                updateCreated(toCreationDate(newDate.toDate()));
-              }
-            }}
-          />
-        </LocalizationProvider>
-      </MuiCleanThemeProvider>
+      <CreationDatePicker
+        label={t('dateTime')}
+        created={created}
+        updateCreated={updateCreated}
+      />
 
       <FormControl>
         <InputLabel shrink>

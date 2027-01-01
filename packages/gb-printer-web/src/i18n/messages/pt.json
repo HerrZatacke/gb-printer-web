@@ -124,6 +124,7 @@
   },
   "EditImageGroup": {
     "createNewGroupDialogHeader": "Criar novo grupo {count, plural, =0 {} =1 {} other {com # imagens}}",
+    "dateTime": "Data / Hora",
     "dialogHeader": "Editar grupo {title}",
     "favourite": "Fixar aos atalhos",
     "moveSelectedImages": "Mover {count, plural, =0 {} =1 {imagem} other {# imagens}}",

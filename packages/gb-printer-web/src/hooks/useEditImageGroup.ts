@@ -22,6 +22,7 @@ interface UseEditImageGroup {
   possibleParents: DialogOption[];
   slug: string;
   title: string;
+  created: string;
   isFavourite: boolean;
   canEdit: boolean;
   canConfirm: boolean;
@@ -32,6 +33,7 @@ interface UseEditImageGroup {
   selectionCount: number;
   setSlug: (slug: string) => void;
   setTitle: (title: string) => void;
+  setCreated: (created: string) => void;
   setIsFavourite: (isFavourite: boolean) => void;
   setParentSlug: (slug: string) => void;
   confirm: () => Promise<void>;
@@ -90,6 +92,7 @@ const useEditImageGroup = (): UseEditImageGroup => {
 
   const [initialValues, setInitialValues] = useState<InitialEditValues | null>(null);
   const [title, setTitle] = useState<string>('');
+  const [created, setCreated] = useState<string>('');
   const [isFavourite, setIsFavourite] = useState<boolean>(false);
   const [slug, setSlug] = useState<string>('');
   const [slugTouched, setSlugTouched] = useState<boolean>(false);
@@ -154,6 +157,7 @@ const useEditImageGroup = (): UseEditImageGroup => {
 
         setInitialValues(initial);
         setTitle(initial.title);
+        setCreated(initial.imageGroup?.created || '');
         setIsFavourite(initial.isFavourite);
         setSlug(initial.slug);
         setSlugTouched(initial.slugTouched);
@@ -245,6 +249,7 @@ const useEditImageGroup = (): UseEditImageGroup => {
     possibleParents,
     slug,
     title,
+    created,
     isFavourite,
     canConfirm,
     canEdit: Boolean(initialValues),
@@ -264,6 +269,7 @@ const useEditImageGroup = (): UseEditImageGroup => {
         setSlug(toSlug(newTitle));
       }
     },
+    setCreated,
     setIsFavourite,
     setParentSlug,
     confirm: async () => {
@@ -300,13 +306,13 @@ const useEditImageGroup = (): UseEditImageGroup => {
 
         updateGroup = {
           id: initialValues.imageGroup.id,
-          created: initialValues.imageGroup.created,
           coverImage: initialValues.imageGroup.coverImage,
           groups: initialValues.imageGroup.groups,
           images: initialValues.imageGroup.images,
           tags: [],
           slug,
           title,
+          created,
           isFavourite,
         };
       }
