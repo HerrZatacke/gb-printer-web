@@ -77,13 +77,6 @@ function EditImageGroup() {
               value={title}
               onChange={(ev) => setTitle(ev.target.value)}
             />
-            { editId !== NEW_GROUP && (
-              <CreationDatePicker
-                label={t('dateTime')}
-                created={created}
-                updateCreated={setCreated}
-              />
-            ) }
             <FormControlLabel
               label={t('favourite')}
               control={(
@@ -120,6 +113,13 @@ function EditImageGroup() {
                   <MenuItem key={value} value={value}>{ name }</MenuItem>
                 )) }
               </TextField>
+            ) }
+            { editId !== NEW_GROUP && (
+              <CreationDatePicker
+                label={t('dateTime')}
+                created={created}
+                updateCreated={setCreated}
+              />
             ) }
             <Debug text={JSON.stringify({ editId, absoluteSlug, slug, parentSlug, canConfirm, slugIsInUse }, null, 2)} />
           </>
