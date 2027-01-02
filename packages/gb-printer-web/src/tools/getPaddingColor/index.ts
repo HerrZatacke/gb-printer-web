@@ -5,7 +5,7 @@ import { isRGBNImage } from '@/tools/isRGBNImage';
 
 export const getPaddingColor = async (imageHash: string): Promise<string> => {
   const queryClient = getQueryClient();
-  const image = await queryClient.fetchQuery(imageByHashQueryOptions(imageHash));
+  const image = await queryClient.query(imageByHashQueryOptions(imageHash));
   if (!image) {
     throw new Error('image not found');
   }

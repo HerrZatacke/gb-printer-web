@@ -37,7 +37,7 @@ export const useContextHook = (): PluginsContext => {
 
   const getInstance = useMemo(() => async (url: string): Promise<PluginClassInstance | null> => {
     const queryClient = getQueryClient();
-    const plugin = await queryClient.fetchQuery(pluginByUrlQueryOptions(url));
+    const plugin = await queryClient.query(pluginByUrlQueryOptions(url));
 
     if (!plugin) {
       throw new Error(`Plugin with url "${url}" not found`);

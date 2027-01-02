@@ -57,7 +57,7 @@ const frameIdExists = async (testId: string): Promise<boolean> => {
     return false;
   }
   const queryClient = getQueryClient();
-  const { items: [foundFrame] } = await queryClient.fetchQuery(framesByIdsQueryOptions([testId]));
+  const { items: [foundFrame] } = await queryClient.query(framesByIdsQueryOptions([testId]));
   return Boolean(foundFrame);
 };
 
@@ -66,7 +66,7 @@ const frameGroupExists = async (testId: string): Promise<boolean> => {
     return false;
   }
   const queryClient = getQueryClient();
-  const { items: frameGroups } = await queryClient.fetchQuery(frameGroupsListQueryOptions());
+  const { items: frameGroups } = await queryClient.query(frameGroupsListQueryOptions());
   return frameGroups.some(({ id }) => id === testId);
 };
 

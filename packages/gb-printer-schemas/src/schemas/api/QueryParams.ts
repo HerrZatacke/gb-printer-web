@@ -46,7 +46,7 @@ export const GetHashesByGroupIdParamsSchema = z.object({
 
 export const GetImagesParamsSchema = z.object({
   params: ImageQueryParamsSchema,
-  candidateHashes: z.set(z.string()).optional(),
+  candidateHashes: z.array(z.string()).optional(),
 });
 
 export const GetImagesByHashesParamsSchema = z.object({

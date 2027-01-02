@@ -5,13 +5,13 @@ import { deleteBinaryFrame, deleteBinaryImage } from '@/tools/storage';
 
 export const getTrashImages = async (): Promise<string[]> => {
   const queryClient = getQueryClient();
-  const { items } = await queryClient.fetchQuery(binaryImagesOrphanedHashesQueryOptions());
+  const { items } = await queryClient.query(binaryImagesOrphanedHashesQueryOptions());
   return items;
 };
 
 export const getTrashFrames = async (): Promise<string[]> => {
   const queryClient = getQueryClient();
-  const { items } = await queryClient.fetchQuery(binaryFramesOrphanedHashesQueryOptions());
+  const { items } = await queryClient.query(binaryFramesOrphanedHashesQueryOptions());
   return items;
 };
 

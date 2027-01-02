@@ -4,7 +4,7 @@ import { binaryFramesByHashesQueryOptions } from '@/stores/items/queries/binaryF
 
 const getFrames = async (exportFrameHashes: string[]): Promise<Record<string, string>> => {
   const queryClient = getQueryClient();
-  const { items: result } = await queryClient.fetchQuery(binaryFramesByHashesQueryOptions(exportFrameHashes));
+  const { items: result } = await queryClient.query(binaryFramesByHashesQueryOptions(exportFrameHashes));
 
   const frames: Record<string, string> = {};
   result.forEach(({ hash, data }: BinaryStoreItem) => {
