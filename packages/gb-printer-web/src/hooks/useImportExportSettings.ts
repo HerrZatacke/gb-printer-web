@@ -30,10 +30,10 @@ const mergeSettings = async (
     { items: frames },
     { items: imageGroups },
   ] = await Promise.all([
-    queryClient.fetchQuery(imagesListQueryOptions()),
-    queryClient.fetchQuery(palettesListQueryOptions()),
-    queryClient.fetchQuery(framesListQueryOptions()),
-    queryClient.fetchQuery(imageGroupsListQueryOptions()),
+    queryClient.query(imagesListQueryOptions()),
+    queryClient.query(palettesListQueryOptions()),
+    queryClient.query(framesListQueryOptions()),
+    queryClient.query(imageGroupsListQueryOptions()),
   ]);
 
   const binaryImageEntries: BinaryStoreItem[] = [];

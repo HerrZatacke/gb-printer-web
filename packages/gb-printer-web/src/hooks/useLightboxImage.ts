@@ -58,7 +58,7 @@ export const useLightboxImage = (): UseLightboxImage => {
         return;
       }
 
-      const image = await queryClient.fetchQuery(imageByHashQueryOptions(lightboxImageHashes[currentIndex]));
+      const image = await queryClient.query(imageByHashQueryOptions(lightboxImageHashes[currentIndex]));
       setCurrentTitle(image?.title || '');
       setCurrentCreated(image?.created || '');
     }, 0);

@@ -129,7 +129,7 @@ export const endpointSettings: Record<MethodName, EndpointSettings> = {
       'params.filters.frame: optional array of string',
       'params.sort.field: \'created\' | \'frame\' | \'palette\' | \'title\'',
       'params.sort.direction: \'asc\' | \'desc\'',
-      'candidateHashes: optional set of string',
+      'candidateHashes: optional array of string',
     ].join('\n'),
   },
   getImagesByHashes: {

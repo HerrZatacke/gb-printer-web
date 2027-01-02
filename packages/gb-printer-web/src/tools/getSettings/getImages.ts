@@ -18,7 +18,7 @@ const getImages = async (exportImages: Image[]): Promise<Record<string, string>>
     ];
   }, []);
 
-  const { items: result } = await queryClient.fetchQuery(binaryImagesByHashesQueryOptions(exportImageHashes));
+  const { items: result } = await queryClient.query(binaryImagesByHashesQueryOptions(exportImageHashes));
 
   const images: Record<string, string> = {};
   result.forEach(({ hash, data }: BinaryStoreItem) => {

@@ -30,7 +30,7 @@ export interface UseImagesOptions {
   hashes?: string[];
   anyHashes?: string[];
   raw?: ImageQueryParams;
-  rawCandidateHashes?: Set<string>;
+  rawCandidateHashes?: string[];
   keepPreviousData?: boolean;
 }
 

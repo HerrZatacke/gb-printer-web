@@ -130,7 +130,7 @@ export const updateImageGroupAction = async (queryClient: QueryClient, group: Se
 
   const queryOptions = imageGroupsListQueryOptions();
 
-  const { items: freshGroups } = await queryClient.fetchQuery({
+  const { items: freshGroups } = await queryClient.query({
     ...queryOptions,
     queryKey: [...queryOptions.queryKey, 'fresh-snapshot'],
     staleTime: 0,
@@ -146,7 +146,7 @@ export const updateImageGroupAction = async (queryClient: QueryClient, group: Se
 export const moveImagesToGroupAction = async (queryClient: QueryClient, images: string[], targetImageGroupId?: string): Promise<void> => {
   const queryOptions = imageGroupsListQueryOptions();
 
-  const { items: freshGroups } = await queryClient.fetchQuery({
+  const { items: freshGroups } = await queryClient.query({
     ...queryOptions,
     queryKey: [...queryOptions.queryKey, 'fresh-snapshot'],
     staleTime: 0,

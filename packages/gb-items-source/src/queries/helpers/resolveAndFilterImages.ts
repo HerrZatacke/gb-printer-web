@@ -4,7 +4,7 @@ import { type Repositories } from '@/types';
 export const resolveAndFilterImages = async (
   repositories: Repositories,
   matches?: (item: StoredImage) => boolean,
-  seedIds?: Set<string>,
+  seedIds?: string[],
 ): Promise<StoredImage[]> => {
   if (!matches && !seedIds) {
     return repositories.images.getAll();

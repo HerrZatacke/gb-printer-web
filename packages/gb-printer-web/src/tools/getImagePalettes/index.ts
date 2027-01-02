@@ -22,8 +22,8 @@ export const getImagePalettes = async (image: Image): Promise<ImagePalettes> => 
 
   const queryClient = getQueryClient();
   const [foundPalette, foundFramePalette] = await Promise.all([
-    monoImage.palette ? queryClient.fetchQuery(paletteByShortNameQueryOptions(monoImage.palette)) : undefined,
-    monoImage.framePalette ? queryClient.fetchQuery(paletteByShortNameQueryOptions(monoImage.framePalette)) : undefined,
+    monoImage.palette ? queryClient.query(paletteByShortNameQueryOptions(monoImage.palette)) : undefined,
+    monoImage.framePalette ? queryClient.query(paletteByShortNameQueryOptions(monoImage.framePalette)) : undefined,
   ]);
 
   return {

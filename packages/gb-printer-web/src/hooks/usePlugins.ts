@@ -54,7 +54,7 @@ export const usePlugins = ({ list, urls }: UsePluginsOptions): UsePlugins => {
   }, []);
 
   const updatePluginConfig = useCallback(async (url: string, key: string, value: string | number): Promise<void> => {
-    const foundPlugin = await queryClient.fetchQuery(pluginByUrlQueryOptions(url));
+    const foundPlugin = await queryClient.query(pluginByUrlQueryOptions(url));
 
     if (!foundPlugin) {
       throw new Error(`Plugin "${url}" not found`);
