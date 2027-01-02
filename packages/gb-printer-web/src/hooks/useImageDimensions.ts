@@ -49,7 +49,7 @@ export const useImageDimensions = (hash: string): UseDimensions => {
   useEffect(() => {
     let cancelled = false;
 
-    queryClient.fetchQuery(imageByHashQueryOptions(hash))
+    queryClient.query(imageByHashQueryOptions(hash))
       .then(async (image) => {
         if (!image || cancelled) {
           return;
@@ -58,7 +58,7 @@ export const useImageDimensions = (hash: string): UseDimensions => {
         const imageRotation = image.rotation || Rotation.DEG_0;
 
         if (image.frame) {
-          const { items: [frame] } = await queryClient.fetchQuery(framesByIdsQueryOptions([image.frame]));
+          const { items: [frame] } = await queryClient.query(framesByIdsQueryOptions([image.frame]));
           if (frame?.lines) {
             setLines(frame.lines);
             setRotation(imageRotation);
@@ -74,7 +74,7 @@ export const useImageDimensions = (hash: string): UseDimensions => {
 
           const { hashes: { r, g, b, n } } = (image as RGBNImage);
           const channelHashes = [r, g, b, n].filter((s):s is string => Boolean(s));
-          const { items: channelImages } = await queryClient.fetchQuery(imagesByHashesQueryOptions(channelHashes));
+          const { items: channelImages } = await queryClient.query(imagesByHashesQueryOptions(channelHashes));
           const channelLines = (channelImages as MonochromeImage[]).map((img) => img.lines || 360);
 
           tileCount = Math.max(...channelLines);

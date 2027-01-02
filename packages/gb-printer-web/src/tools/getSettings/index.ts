@@ -58,12 +58,12 @@ export const getSettings = async (
   const queryClient = getQueryClient();
   // get all possible exportable properties
   const { imageSelection } = useFiltersStore.getState();
-  const { items: palettes } = await queryClient.fetchQuery(palettesListQueryOptions());
-  const { items: plugins } = await queryClient.fetchQuery(pluginsListQueryOptions());
-  const { items: frames } = await queryClient.fetchQuery(framesListQueryOptions());
-  const { items: frameGroups } = await queryClient.fetchQuery(frameGroupsListQueryOptions());
-  const { items: images } = await queryClient.fetchQuery(imagesListQueryOptions());
-  const { items: imageGroups } = await queryClient.fetchQuery(imageGroupsListQueryOptions());
+  const { items: palettes } = await queryClient.query(palettesListQueryOptions());
+  const { items: plugins } = await queryClient.query(pluginsListQueryOptions());
+  const { items: frames } = await queryClient.query(framesListQueryOptions());
+  const { items: frameGroups } = await queryClient.query(frameGroupsListQueryOptions());
+  const { items: images } = await queryClient.query(imagesListQueryOptions());
+  const { items: imageGroups } = await queryClient.query(imageGroupsListQueryOptions());
 
   const exportableState: ExportableState = {
     ...getExportKeys(what)

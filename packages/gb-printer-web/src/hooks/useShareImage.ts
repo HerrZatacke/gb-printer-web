@@ -21,12 +21,12 @@ const useShareImage = (): UseShareImage => {
   const shareImage = useCallback(async (hash: string) => {
     if (!window.navigator.share) { return; }
 
-    const image = await queryClient.fetchQuery(imageByHashQueryOptions(hash));
+    const image = await queryClient.query(imageByHashQueryOptions(hash));
     if (!image) {
       throw new Error('image not found');
     }
 
-    const { items: [frame] } = await queryClient.fetchQuery(framesByIdsQueryOptions(image.frame ? [image.frame] : []));
+    const { items: [frame] } = await queryClient.query(framesByIdsQueryOptions(image.frame ? [image.frame] : []));
 
     const shareScaleFactor = [...exportScaleFactors].pop() || 4;
     const shareFileType = [...exportFileTypes].pop() || 'png';

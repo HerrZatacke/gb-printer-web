@@ -38,7 +38,7 @@ const useDownload = (): UseDownload => {
 
   const getZipFileName = useCallback(async (hashes: string[]): Promise<string> => {
     if (hashes.length === 1) {
-      const image = await queryClient.fetchQuery(imageByHashQueryOptions(hashes[0]));
+      const image = await queryClient.query(imageByHashQueryOptions(hashes[0]));
       if (!image) {
         throw new Error('image not found');
       }
@@ -63,14 +63,14 @@ const useDownload = (): UseDownload => {
   }, [fileNameStyle, queryClient]);
 
   const prepareDownloadInfo = useCallback(async (imageHash: string, prepareFilesOptionsOverride?: PrepareFilesOptions): Promise<DownloadInfo[]> => {
-    const image = await queryClient.fetchQuery(imageByHashQueryOptions(imageHash));
+    const image = await queryClient.query(imageByHashQueryOptions(imageHash));
     if (!image) { throw new Error('image not found'); }
 
 
     const tiles = await loadImageTiles(image.hash);
     if (!tiles) { throw new Error('no tiles'); }
 
-    const { items: [frame] } = await queryClient.fetchQuery(framesByIdsQueryOptions(image.frame ? [image.frame] : []));
+    const { items: [frame] } = await queryClient.query(framesByIdsQueryOptions(image.frame ? [image.frame] : []));
     const frameData = frame ? await loadFrameData(frame?.hash) : null;
     const imageStartLine = frameData ? frameData.upper.length / 20 : 2;
 

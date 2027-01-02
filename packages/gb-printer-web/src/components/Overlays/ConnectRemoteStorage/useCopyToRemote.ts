@@ -73,7 +73,7 @@ export const useCopyToRemote = (): UseCopyToRemote => {
       purge,
       endpoint: EndpointUrls.POST_IMAGES_UPDATE,
       getItems: async () => (
-        (await queryClient.fetchQuery(imagesListQueryOptions())).items
+        (await queryClient.query(imagesListQueryOptions())).items
       ),
       getBody: (images, shouldPurge: boolean): UpdateImagesParams => ({
         images,
@@ -87,7 +87,7 @@ export const useCopyToRemote = (): UseCopyToRemote => {
       purge,
       endpoint: EndpointUrls.POST_IMAGEGROUPS_UPDATE,
       getItems: async () => (
-        (await queryClient.fetchQuery(imageGroupsListQueryOptions())).items
+        (await queryClient.query(imageGroupsListQueryOptions())).items
       ),
       getBody: (imageGroups, shouldPurge: boolean): UpdateImageGroupsParams => ({
         imageGroups,
@@ -101,7 +101,7 @@ export const useCopyToRemote = (): UseCopyToRemote => {
       purge,
       endpoint: EndpointUrls.POST_FRAMES_UPDATE,
       getItems: async () => (
-        (await queryClient.fetchQuery(framesListQueryOptions())).items
+        (await queryClient.query(framesListQueryOptions())).items
       ),
       getBody: (frames, shouldPurge: boolean): UpdateFramesParams => ({
         frames,
@@ -115,7 +115,7 @@ export const useCopyToRemote = (): UseCopyToRemote => {
       purge,
       endpoint: EndpointUrls.POST_FRAMEGROUPS_UPDATE,
       getItems: async () => (
-        (await queryClient.fetchQuery(frameGroupsListQueryOptions())).items
+        (await queryClient.query(frameGroupsListQueryOptions())).items
       ),
       getBody: (frameGroups, shouldPurge: boolean): UpdateFrameGroupsParams => ({
         frameGroups,
@@ -129,7 +129,7 @@ export const useCopyToRemote = (): UseCopyToRemote => {
       purge,
       endpoint: EndpointUrls.POST_PLUGINS_UPDATE,
       getItems: async () => (
-        (await queryClient.fetchQuery(pluginsListQueryOptions())).items
+        (await queryClient.query(pluginsListQueryOptions())).items
       ),
       getBody: (plugins, shouldPurge: boolean): UpdatePluginsParams => ({
         plugins,
@@ -143,7 +143,7 @@ export const useCopyToRemote = (): UseCopyToRemote => {
       purge,
       endpoint: EndpointUrls.POST_PALETTES_UPDATE,
       getItems: async () => (
-        (await queryClient.fetchQuery(palettesListQueryOptions())).items
+        (await queryClient.query(palettesListQueryOptions())).items
       ),
       getBody: (palettes, shouldPurge: boolean): UpdatePalettesParams => ({
         palettes,
@@ -157,8 +157,8 @@ export const useCopyToRemote = (): UseCopyToRemote => {
       purge,
       endpoint: EndpointUrls.POST_BINARYFRAMES_UPDATE,
       getItems: async () => {
-        const { items: frameHashes } = await queryClient.fetchQuery(binaryFrameHashesQueryOptions());
-        const { items } = await queryClient.fetchQuery(binaryFramesByHashesQueryOptions(frameHashes));
+        const { items: frameHashes } = await queryClient.query(binaryFrameHashesQueryOptions());
+        const { items } = await queryClient.query(binaryFramesByHashesQueryOptions(frameHashes));
         return items;
       },
       getBody: (items): UpdateBinaryItemsParams => ({
@@ -172,8 +172,8 @@ export const useCopyToRemote = (): UseCopyToRemote => {
       purge,
       endpoint: EndpointUrls.POST_BINARYIMAGES_UPDATE,
       getItems: async () => {
-        const { items: frameHashes } = await queryClient.fetchQuery(binaryImageHashesQueryOptions());
-        const { items } = await queryClient.fetchQuery(binaryImagesByHashesQueryOptions(frameHashes));
+        const { items: frameHashes } = await queryClient.query(binaryImageHashesQueryOptions());
+        const { items } = await queryClient.query(binaryImagesByHashesQueryOptions(frameHashes));
         return items;
       },
       getBody: (items): UpdateBinaryItemsParams => ({

@@ -1,5 +1,5 @@
 import { saveAs } from 'file-saver';
-import { Rotation } from 'gb-image-decoder';
+import { Mirror, Rotation } from 'gb-image-decoder';
 import {
   Date,
   toCreationDate,
@@ -52,7 +52,7 @@ const getBinaryItems = async (
 
   const items = await Promise.all(hashes.map(async (hash) => {
     try {
-      const binaryItem = await queryClient.fetchQuery(byHashQueryOptions(hash));
+      const binaryItem = await queryClient.query(byHashQueryOptions(hash));
 
       if (!binaryItem?.data) {
         return null;
@@ -101,6 +101,7 @@ const useTrashbin = (): UseTrashbin => {
           invertPalette: false,
           lockFrame: false,
           rotation: Rotation.DEG_0,
+          mirror: Mirror.NO_FLIP,
           invertFramePalette: false,
           frame: '',
           meta: null,

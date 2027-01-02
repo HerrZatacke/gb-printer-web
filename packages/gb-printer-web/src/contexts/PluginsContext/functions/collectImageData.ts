@@ -16,7 +16,7 @@ export const collectImageData: CollectImageDataFn = async (hash: string): Promis
   const { handleExportFrame: handleExportFrameState } = useSettingsStore.getState();
   const queryClient = getQueryClient();
 
-  const meta = await queryClient.fetchQuery(imageByHashQueryOptions(hash));
+  const meta = await queryClient.query(imageByHashQueryOptions(hash));
   if (!meta) {
     throw new Error('image not found');
   }
@@ -44,7 +44,7 @@ export const collectImageData: CollectImageDataFn = async (hash: string): Promis
     const tiles = await getTiles();
     let blob: Blob;
 
-    const { items: [frame] } = await queryClient.fetchQuery(framesByIdsQueryOptions(meta.frame ? [meta.frame] : []));
+    const { items: [frame] } = await queryClient.query(framesByIdsQueryOptions(meta.frame ? [meta.frame] : []));
     const frameData = frame ? await loadFrameData(frame.hash) : null;
     const imageStartLine = frameData ? frameData.upper.length / 20 : 2;
 
@@ -55,6 +55,7 @@ export const collectImageData: CollectImageDataFn = async (hash: string): Promis
         lockFrame: typeof lockFrame !== 'undefined' ? lockFrame : meta.lockFrame,
         imageStartLine,
         rotation: meta.rotation,
+        mirror: meta.mirror,
         scaleFactor,
         handleExportFrame,
       }, 'image/png');
@@ -78,6 +79,7 @@ export const collectImageData: CollectImageDataFn = async (hash: string): Promis
         tiles: tiles as string[],
         imageStartLine,
         rotation: meta.rotation,
+        mirror: meta.mirror,
         scaleFactor,
         handleExportFrame,
         ...updateParams,

@@ -38,7 +38,7 @@ export const loadFrameData = async (frameHash: string): Promise<null | FrameData
   }
 
   const queryClient = getQueryClient();
-  const binaryFrame = await queryClient.fetchQuery(binaryFrameByHashQueryOptions(frameHash));
+  const binaryFrame = await queryClient.query(binaryFrameByHashQueryOptions(frameHash));
   const binary = binaryFrame?.data || null;
 
   if (!binary) {
