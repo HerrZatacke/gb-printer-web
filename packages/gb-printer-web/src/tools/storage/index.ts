@@ -53,7 +53,7 @@ export const load = async (
 
   try {
     const queryClient = getQueryClient();
-    const binaryImage = await queryClient.fetchQuery(binaryImageByHashQueryOptions(dataHash));
+    const binaryImage = await queryClient.query(binaryImageByHashQueryOptions(dataHash));
 
 
     if (!binaryImage) {

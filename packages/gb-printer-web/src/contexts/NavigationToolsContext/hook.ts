@@ -38,7 +38,7 @@ export const useContextHook = (): UseNavigationTools => {
   }, [searchParams]);
 
   const getItemPageIndexInGroup = useCallback(async (imageHash: string, parentGroup: TreeImageGroup): Promise<number> => {
-    const { items: sortedImageHashes } = await queryClient.fetchQuery(hashesByGroupIdQueryOptions(parentGroup.id, true, imageQueryParams.sort, imageQueryParams.filters));
+    const { items: sortedImageHashes } = await queryClient.query(hashesByGroupIdQueryOptions(parentGroup.id, true, imageQueryParams.sort, imageQueryParams.filters));
     const imageIndex = sortedImageHashes.findIndex((hash) => hash === imageHash);
     if (imageIndex === -1) {
       return 0;
@@ -54,7 +54,7 @@ export const useContextHook = (): UseNavigationTools => {
 
     const queryOptions = imageGroupsFullTreeQueryOptions();
 
-    const { item: root } = await queryClient.fetchQuery({
+    const { item: root } = await queryClient.query({
       ...queryOptions,
       queryKey: [...queryOptions.queryKey, 'fresh-snapshot'],
       staleTime: 0,
@@ -76,7 +76,7 @@ export const useContextHook = (): UseNavigationTools => {
   }, [getUrl, queryClient]);
 
   const getPagedImagePath = useCallback(async (imageHash: string): Promise<string> => {
-    const { item: root } = await queryClient.fetchQuery(imageGroupsFullTreeQueryOptions());
+    const { item: root } = await queryClient.query(imageGroupsFullTreeQueryOptions());
     const freshPaths = collectGroupsByFullSlug([root]);
 
     const group = [...freshPaths.values()].find(({ images }) => images.includes(imageHash));

@@ -23,7 +23,7 @@ export const useMigrateFrames = (): UseMigrateFrames => {
 
   // ToDo: add a migration for this function
   const convertFormat = useCallback(async () => {
-    const { items: frames } = await queryClient.fetchQuery(framesListQueryOptions());
+    const { items: frames } = await queryClient.query(framesListQueryOptions());
     const updatedFrames = await Promise.all(frames.map(async (frame): Promise<Frame | null> => {
       const stateData = await loadFrameData(frame.hash);
 
@@ -56,8 +56,8 @@ export const useMigrateFrames = (): UseMigrateFrames => {
   }, [updateFrames, queryClient]);
 
   const detectAndApply = useCallback(async () => {
-    const { items: frames } = await queryClient.fetchQuery(framesListQueryOptions());
-    const { items: images } = await queryClient.fetchQuery(imagesListQueryOptions());
+    const { items: frames } = await queryClient.query(framesListQueryOptions());
+    const { items: images } = await queryClient.query(imagesListQueryOptions());
     const unframedImages = images
       .filter(({ frame }: Image) => !frame)
       .reduce(reduceImagesMonochrome, [])

@@ -52,7 +52,7 @@ const getBinaryItems = async (
 
   const items = await Promise.all(hashes.map(async (hash) => {
     try {
-      const binaryItem = await queryClient.fetchQuery(byHashQueryOptions(hash));
+      const binaryItem = await queryClient.query(byHashQueryOptions(hash));
 
       if (!binaryItem?.data) {
         return null;

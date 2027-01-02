@@ -22,8 +22,8 @@ export interface TransformOptions {
 export const transformSav = async (file: File, options: TransformOptions): Promise<ImportResult> => {
   const { dismissDialog, setDialog } = useDialogsStore.getState();
   const queryClient = getQueryClient();
-  const { items: frames } = await queryClient.fetchQuery(framesListQueryOptions());
-  const { items: frameGroups } = await queryClient.fetchQuery(frameGroupsListQueryOptions());
+  const { items: frames } = await queryClient.query(framesListQueryOptions());
+  const { items: frameGroups } = await queryClient.query(frameGroupsListQueryOptions());
 
   const { savFrameTypes, setSavFrameTypes } = useSettingsStore.getState();
   const data = await readFileAs(file, ReadAs.UINT8_ARRAY);

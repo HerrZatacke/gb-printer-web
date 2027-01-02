@@ -33,7 +33,7 @@ export const useDownloadInfo = (): UseDownloadInfo => {
 
   useEffect(() => {
     let cancelled = false;
-    queryClient.fetchQuery(imagesByHashesQueryOptions(downloadHashes))
+    queryClient.query(imagesByHashesQueryOptions(downloadHashes))
       .then(({ items: downloadImages }) => {
         if (!cancelled) {
           setRgbnFlags(downloadImages.map(isRGBNImage));

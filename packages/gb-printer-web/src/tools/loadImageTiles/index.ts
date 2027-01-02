@@ -19,11 +19,11 @@ export const loadImageTiles =  async (
   hashesOverride?: RGBNHashes,
 ): Promise<string[] | RGBNTiles> => {
   const queryClient = getQueryClient();
-  const image = await queryClient.fetchQuery(imageByHashQueryOptions(hash));
+  const image = await queryClient.query(imageByHashQueryOptions(hash));
 
   // Image may not exist when loading RGBN-channels where original image has been deleted.
   const frame = (typeof overrideFrame === 'string' ? overrideFrame : image?.frame) || undefined;
-  const { items: [foundFrame] } = await queryClient.fetchQuery(framesByIdsQueryOptions(frame ? [frame] : []));
+  const { items: [foundFrame] } = await queryClient.query(framesByIdsQueryOptions(frame ? [frame] : []));
   const frameHash = foundFrame?.hash;
 
   if (!hashesOverride) {

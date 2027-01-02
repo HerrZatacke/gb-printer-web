@@ -23,7 +23,7 @@ export const getUploadImages = async (
   const missingLocally: string[] = [];
   const queryClient = getQueryClient();
 
-  const { items: stateImages } = await queryClient.fetchQuery(imagesListQueryOptions());
+  const { items: stateImages } = await queryClient.query(imagesListQueryOptions());
 
   const images: TmpInfo[] = stateImages
     .map((image: Image): TmpInfo => {

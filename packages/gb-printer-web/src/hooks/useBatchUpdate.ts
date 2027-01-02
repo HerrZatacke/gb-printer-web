@@ -44,7 +44,7 @@ const useBatchUpdateImages = (): UseBatchUpdateImages => {
     const currentEditHashes: string[] = editImages?.batch || [];
 
     if (shouldUpdate && currentEditHashes?.length) {
-      const { items: foundImages } = await queryClient.fetchQuery(imagesByHashesQueryOptions(currentEditHashes));
+      const { items: foundImages } = await queryClient.query(imagesByHashesQueryOptions(currentEditHashes));
 
       const imagesInBatch = foundImages
         .filter((img): img is Image => Boolean(img));
