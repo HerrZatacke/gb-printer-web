@@ -6,6 +6,7 @@ import Switch from '@mui/material/Switch';
 import TextField from '@mui/material/TextField';
 import { useTranslations } from 'next-intl';
 import React from 'react';
+import CreationDatePicker from '@/components/CreationDatePicker';
 import Debug from '@/components/Debug';
 import useEditImageGroup, { NEW_GROUP } from '@/hooks/useEditImageGroup';
 import Lightbox from '../../Lightbox';
@@ -18,6 +19,7 @@ function EditImageGroup() {
     possibleParents,
     slug,
     title,
+    created,
     isFavourite,
     canEdit,
     canConfirm,
@@ -28,6 +30,7 @@ function EditImageGroup() {
     selectionCount,
     setSlug,
     setTitle,
+    setCreated,
     setIsFavourite,
     setParentSlug,
     confirm,
@@ -110,6 +113,13 @@ function EditImageGroup() {
                   <MenuItem key={value} value={value}>{ name }</MenuItem>
                 )) }
               </TextField>
+            ) }
+            { editId !== NEW_GROUP && (
+              <CreationDatePicker
+                label={t('dateTime')}
+                created={created}
+                updateCreated={setCreated}
+              />
             ) }
             <Debug text={JSON.stringify({ editId, absoluteSlug, slug, parentSlug, canConfirm, slugIsInUse }, null, 2)} />
           </>
