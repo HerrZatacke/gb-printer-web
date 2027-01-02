@@ -14,13 +14,20 @@ export const useGalleryNavigationGuards = (): void => {
 
   const needsGroupRedirect = ancestors.length !== targetSegments.length + 1; // +1 for the root element
 
+  console.log({
+    ancestors,
+    needsGroupRedirect,
+    ancestorsLength: ancestors.length,
+    targetSegments: targetSegments,
+  });
+
   // Guard 1: path segment is not a valid group -> walk up to deepest valid ancestor
   useEffect(() => {
     if (isWorking || isNavigating) {
       return;
     }
 
-    if (needsGroupRedirect) {
+    if (needsGroupRedirect && ancestors.length) {
       const deepestValidGroup = ancestors[ancestors.length - 1];
       navigateToGroup(deepestValidGroup.id, 0, true);
     }
