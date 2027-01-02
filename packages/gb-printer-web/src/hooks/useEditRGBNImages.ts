@@ -65,7 +65,7 @@ export const useEditRGBNImages = (): UseEditRGBNImages => {
   const { editRGBNImages, cancelEditRGBNImages, cancelEditImageGroup } = useEditStore();
   const { updateImageGroup } = useImageGroups({});
 
-  const [createGroup, setCreateGroup] = useState<boolean>(false);
+  const [createGroup, setCreateGroup] = useState<boolean>(stateCreateGroup);
   const [order, setOrder] = useState<RGBOrder>(['r', 'g', 'b', 's', 'n']);
   const [grouping, setGrouping] = useState<RGBGrouping>(RGBGrouping.MANUAL);
   const [manualHashes, setManualHashes] = useState<RGBNHashes>({});
@@ -92,8 +92,7 @@ export const useEditRGBNImages = (): UseEditRGBNImages => {
       g: sortedImages[Math.floor(sortedImages.length / 3)]?.hash || undefined,
       b: sortedImages[Math.floor(sortedImages.length / 3) * 2]?.hash || undefined,
     });
-    setCreateGroup(editRGBNImages.length > 5 && stateCreateGroup);
-  }, [editRGBNImages.length, sortedImages, stateCreateGroup]);
+  }, [editRGBNImages.length, sortedImages]);
 
   const toggleSingleChannel = (channel: keyof RGBNHashes, hash: string) => {
     const nextRGBNHashes: RGBNHashes = { ...manualHashes };
