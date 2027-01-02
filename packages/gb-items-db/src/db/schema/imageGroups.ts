@@ -1,4 +1,5 @@
 import {
+  index,
   sqliteTable,
   integer,
   text,
@@ -19,4 +20,6 @@ export const imageGroups = sqliteTable('image_groups', {
   specialTags: text('special_tags', { mode: 'json' }).default([]).$type<string[]>(),
   palettes: text('palettes', { mode: 'json' }).default([]).$type<string[]>(),
   frames: text('frames', { mode: 'json' }).default([]).$type<string[]>(),
-});
+}, (table) => [
+  index('idx_image_groups_owner').on(table.owner),
+]);
