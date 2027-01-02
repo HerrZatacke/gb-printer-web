@@ -14,4 +14,5 @@ export const frames = sqliteTable('frames', {
   lines: integer('lines').notNull().default(360),
 }, (table) => [
   index('idx_frames_hash').on(table.hash),
+  index('idx_frames_owner').on(table.owner),
 ]);

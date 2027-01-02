@@ -1,4 +1,5 @@
 import {
+  index,
   sqliteTable,
   text,
 } from 'drizzle-orm/sqlite-core';
@@ -11,4 +12,6 @@ export const plugins = sqliteTable('plugins', {
   name: text('name').notNull().default(''),
   description: text('description').notNull().default(''),
   configParams: text('config_params', { mode: 'json' }),
-});
+}, (table) => [
+  index('idx_plugins_owner').on(table.owner),
+]);

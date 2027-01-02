@@ -45,7 +45,9 @@ export const images = sqliteTable('images', {
   // StoredImage
   referencedHashes: text('referenced_hashes', { mode: 'json' }).default([]).$type<string[]>(),
   specialTags: text('special_tags', { mode: 'json' }).default([]).$type<string[]>(),
-});
+}, (table) => [
+  index('idx_images_owner').on(table.owner),
+]);
 
 export const imageReferences = sqliteTable('image_references', {
   sourceHash: text('source_hash').notNull().references(() => images.hash, { onDelete: 'cascade' }),
@@ -54,6 +56,7 @@ export const imageReferences = sqliteTable('image_references', {
 }, (table) => [
   primaryKey({ columns: [table.sourceHash, table.referencedHash] }),
   index('idx_image_references_referenced_hash').on(table.referencedHash),
+  index('idx_image_references_owner').on(table.owner),
 ]);
 
 export const imageTags = sqliteTable('image_tags', {
@@ -63,4 +66,5 @@ export const imageTags = sqliteTable('image_tags', {
 }, (table) => [
   primaryKey({ columns: [table.imageHash, table.tag] }),
   index('idx_image_tags_tag').on(table.tag),
+  index('idx_image_tags_owner').on(table.owner),
 ]);

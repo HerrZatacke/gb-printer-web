@@ -1,4 +1,5 @@
 import {
+  index,
   sqliteTable,
   integer,
   text,
@@ -12,4 +13,6 @@ export const palettes = sqliteTable('palettes', {
   palette: text('palette', { mode: 'json' }).notNull().$type<string[]>(),
   origin: text('origin').notNull().default(''),
   isPredefined: integer('is_predefined', { mode: 'boolean' }).notNull().default(false),
-});
+}, (table) => [
+  index('idx_palettes_owner').on(table.owner),
+]);
