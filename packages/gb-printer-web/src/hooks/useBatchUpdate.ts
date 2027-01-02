@@ -10,8 +10,10 @@ import {
 } from 'gb-printer-schemas';
 import { useCallback, useMemo } from 'react';
 import { Updatable, UpdatableMonochrome, UPDATATABLES, type ImageUpdatable } from '@/consts/batchActionTypes';
+import { useGalleryTreeContext } from '@/contexts/GalleryTreeContext';
+import { useImageQueryParams } from '@/hooks/useImageQueryParams';
 import { useStores } from '@/hooks/useStores';
-import { imagesByHashesQueryOptions } from '@/stores/items/queries/images';
+import { hashesByGroupIdQueryOptions, imagesByHashesQueryOptions } from '@/stores/items/queries/images';
 import { useEditStore, useFiltersStore } from '@/stores/stores';
 import applyTagChanges from '@/tools/applyTagChanges';
 import { isRGBNImage } from '@/tools/isRGBNImage';
@@ -29,11 +31,29 @@ interface UseBatchUpdateImages {
   batchUpdateImages: (options: BatchUpdateImagesParams) => void;
 }
 
+// Creates millisecond offsets (by image hash) which keep the images in order when they are all set to the same date.
+// The original date has priority, images with identical dates keep their order of the current view.
+const getDateOffsets = (images: Image[], viewHashes: string[], sortDirection: SortDirection): Map<string, number> => {
+  const viewPositions = new Map(viewHashes.map((hash, index) => [hash, index]));
+  const getViewPosition = ({ hash }: Image) => viewPositions.get(hash) ?? viewHashes.length;
+
+  const imagesInViewOrder = [...images].sort((a, b) => getViewPosition(a) - getViewPosition(b));
+  const imagesByDate = sortBy<Image>('created', sortDirection)(imagesInViewOrder);
+
+  if (sortDirection === SortDirection.DESC) {
+    imagesByDate.reverse();
+  }
+
+  return new Map(imagesByDate.map(({ hash }, index) => [hash, index]));
+};
+
 const useBatchUpdateImages = (): UseBatchUpdateImages => {
   const { editImages, cancelEditImages } = useEditStore();
   const { sortBy: sortByState } = useFiltersStore();
   const queryClient = useQueryClient();
   const { updateImages } = useStores();
+  const { view } = useGalleryTreeContext();
+  const { sort, filters } = useImageQueryParams();
 
   const sortFunc = useMemo<(i: Image[]) => Image[]>(() => {
     const [sortByKey, sortByDirection] = sortByState.split('_') as [keyof Image, SortDirection];
@@ -48,6 +68,16 @@ const useBatchUpdateImages = (): UseBatchUpdateImages => {
 
       const imagesInBatch = foundImages
         .filter((img): img is Image => Boolean(img));
+
+      let dateOffsets = new Map<string, number>();
+
+      if (shouldUpdate.created) {
+        const { items: viewHashes } = view ?
+          await queryClient.query(hashesByGroupIdQueryOptions(view.id, false, sort, filters)) :
+          { items: [] };
+
+        dateOffsets = getDateOffsets(imagesInBatch, viewHashes, sort.direction);
+      }
 
       const updatedImages = sortFunc(imagesInBatch)
         .map((updateImage, selectionIndex): Image => (
@@ -94,11 +124,11 @@ const useBatchUpdateImages = (): UseBatchUpdateImages => {
               case Updatable.CREATED: {
                 const dateObject = fromCreationDate(updates[updatable]);
 
-                // Adding index to milliseconds to ensure proper sorting
+                // Adding an offset to milliseconds to ensure proper sorting
                 // see also src/hooks/useRunImport.ts which adds the index during import
                 return {
                   ...image,
-                  [updatable]: toCreationDate(dateObject.getTime() + selectionIndex),
+                  [updatable]: toCreationDate(dateObject.getTime() + (dateOffsets.get(image.hash) ?? 0)),
                 };
               }
 
@@ -145,7 +175,7 @@ const useBatchUpdateImages = (): UseBatchUpdateImages => {
     }
 
     cancelEditImages();
-  }, [cancelEditImages, editImages?.batch, queryClient, sortFunc, updateImages]);
+  }, [cancelEditImages, editImages?.batch, filters, queryClient, sort, sortFunc, updateImages, view]);
 
   return { batchUpdateImages };
 };
