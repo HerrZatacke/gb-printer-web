@@ -6,6 +6,8 @@ export const EndpointUrls = {
   GET_MAINTENANCE: '/maintenance',
   GET_USAGES: '/usages',
 
+  POST_CLAIM_ANONYMOUS: '/claim-anonymous',
+
   POST_PLUGINS: '/plugins',
   POST_PLUGINS_BYURLS: '/plugins/byUrls',
   POST_PLUGINS_UPDATE: '/plugins/update',
