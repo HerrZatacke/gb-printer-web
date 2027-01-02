@@ -130,13 +130,12 @@ export const dropBoxSyncTool = (
     setSyncBusy(true);
     setSyncSelect(false);
 
-    // const { items: stateImages } = await queryClient.fetchQuery(imagesListQueryOptions());
     const { filtersTags, filtersPalettes, filtersFrames, sortBy } = useFiltersStore.getState();
     const { exportScaleFactors, exportFileTypes, handleExportFrame, fileNameStyle } = useSettingsStore.getState();
 
     const [sortField, direction] = sortBy.split('_');
 
-    const { totals: { images: totalImages } } = await queryClient.fetchQuery(globalStatsQueryOptions());
+    const { totals: { images: totalImages } } = await queryClient.query(globalStatsQueryOptions());
 
     if (totalImages > 500) {
       setSyncBusy(false);
@@ -144,7 +143,7 @@ export const dropBoxSyncTool = (
       return;
     }
 
-    const { items: images } = await queryClient.fetchQuery(imagesRawQueryOptions({
+    const { items: images } = await queryClient.query(imagesRawQueryOptions({
       page: 0,
       pageSize: totalImages,
       filters: {
@@ -170,7 +169,7 @@ export const dropBoxSyncTool = (
         addToQueue('Generate images and hashes')(`${index + 1}/${images.length}`, 10, async () => {
           const tiles = await loadImageTiles(image.hash);
 
-          const { items: [frame] } = await queryClient.fetchQuery(framesByIdsQueryOptions(image.frame ? [image.frame] : []));
+          const { items: [frame] } = await queryClient.query(framesByIdsQueryOptions(image.frame ? [image.frame] : []));
           const frameData = frame ? await loadFrameData(frame?.hash) : null;
           const imageStartLine = frameData ? frameData.upper.length / 20 : 2;
 

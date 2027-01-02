@@ -21,7 +21,7 @@ export const getUploadFrames = async (
   const queryClient = getQueryClient();
   const missingLocally: string[] = [];
 
-  const { items: stateFrames } = await queryClient.fetchQuery(framesListQueryOptions());
+  const { items: stateFrames } = await queryClient.query(framesListQueryOptions());
 
   const frames: TmpInfo[] = stateFrames.map((frame): TmpInfo => ({
     file: frame,

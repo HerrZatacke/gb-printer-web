@@ -183,7 +183,7 @@ const useRunImport = (): UseRunImport => {
       }
 
       const rawQueueHashes = new Set<string>(rawImportQueue.map(({ imageHash }) => imageHash));
-      const { items: storedImages } = await queryClient.fetchQuery(imagesByHashesQueryOptions([...rawQueueHashes]));
+      const { items: storedImages } = await queryClient.query(imagesByHashesQueryOptions([...rawQueueHashes]));
       const nextStateImages = new Map<string, Image>(storedImages.map((image) => [image.hash, image]));
       const seen = new Set<string>();
 

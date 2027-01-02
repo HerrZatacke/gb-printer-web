@@ -73,10 +73,10 @@ export const resolveGroupItemsByGroupId = async (
   const imageMatchesFilters = (item: StoredImage): boolean => (
     facetMatcher(facetFromImage(item))
   );
-  const images = await resolveAndFilterImages(repositories, imageMatchesFilters, new Set(imageHashes));
+  const images = await resolveAndFilterImages(repositories, imageMatchesFilters, [...new Set(imageHashes)]);
 
   const coverImageHashes = filteredGroups.map((g) => g.coverImage).filter((h): h is string => Boolean(h));
-  const groupImages = await resolveAndFilterImages(repositories, undefined, new Set(coverImageHashes));
+  const groupImages = await resolveAndFilterImages(repositories, undefined, [...new Set(coverImageHashes)]);
 
   const imageItems = images.map((image): GroupItem => {
     return {

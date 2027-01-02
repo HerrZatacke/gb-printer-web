@@ -117,7 +117,7 @@ const useEditImageGroup = (): UseEditImageGroup => {
         case EditMode.EDIT_EXISTING: {
           const queryOptions = imageGroupsListQueryOptions();
 
-          const { items: freshGroups } = await queryClient.fetchQuery({
+          const { items: freshGroups } = await queryClient.query({
             ...queryOptions,
             queryKey: [...queryOptions.queryKey, 'fresh-snapshot'],
             staleTime: 0,

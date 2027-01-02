@@ -136,7 +136,7 @@ export const imageByHashQueryOptions = (hash: string) => ({
   staleTime: STALE_TIME,
 });
 
-export const imagesRawQueryOptions = (raw: ImageQueryParams, candidateHashes?: Set<string>) => {
+export const imagesRawQueryOptions = (raw: ImageQueryParams, candidateHashes?: string[]) => {
   return {
     queryKey: imagesKeys.raw(raw, candidateHashes),
     queryFn: async () => {

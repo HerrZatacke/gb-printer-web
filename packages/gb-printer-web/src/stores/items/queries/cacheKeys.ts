@@ -45,7 +45,7 @@ export const imagesKeys = {
   allTags: [...imagesBaseKeys, 'allTags'] as const,
   byHash: (hash: string) => [...imagesBaseKeys, 'byHash', hash] as const,
   byHashes: (hashes: string[]) => [...imagesBaseKeys, 'byHashes', [...hashes].sort()] as const,
-  raw: (raw: ImageQueryParams, candidateHashes?: Set<string>) => [...imagesBaseKeys, 'raw', { raw, hashes: candidateHashes && [...candidateHashes].sort() }] as const,
+  raw: (raw: ImageQueryParams, candidateHashes?: string[]) => [...imagesBaseKeys, 'raw', { raw, hashes: candidateHashes && [...candidateHashes].sort() }] as const,
 };
 
 

@@ -139,7 +139,7 @@ export const createAnimation = async () => {
 
   const queryClient = getQueryClient();
 
-  const { items: images } = await queryClient.fetchQuery(imagesByHashesQueryOptions(videoSelection));
+  const { items: images } = await queryClient.query(imagesByHashesQueryOptions(videoSelection));
 
   const animationFrames = images.reduce((acc: Image[], image?: Image): Image[] => {
     if (!image) {
@@ -165,7 +165,7 @@ export const createAnimation = async () => {
 
     const { palette, framePalette } = await getImagePalettes({ ...image, lockFrame }); // set Lockframe to value set by global animate settings
 
-    const { items: [frame] } = await queryClient.fetchQuery(framesByIdsQueryOptions(image.frame ? [image.frame] : []));
+    const { items: [frame] } = await queryClient.query(framesByIdsQueryOptions(image.frame ? [image.frame] : []));
 
     const frameData = frame ? await loadFrameData(frame.hash) : null;
     const imageStartLine = frameData ? frameData.upper.length / 20 : 2;
