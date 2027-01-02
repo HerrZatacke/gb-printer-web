@@ -73,7 +73,7 @@ const useBatchUpdateImages = (): UseBatchUpdateImages => {
 
       if (shouldUpdate.created) {
         const { items: viewHashes } = view ?
-          await queryClient.fetchQuery(hashesByGroupIdQueryOptions(view.id, false, sort, filters)) :
+          await queryClient.query(hashesByGroupIdQueryOptions(view.id, false, sort, filters)) :
           { items: [] };
 
         dateOffsets = getDateOffsets(imagesInBatch, viewHashes, sort.direction);
