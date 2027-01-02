@@ -63,6 +63,21 @@ pnpm dev
 - The self-hosted setup is currently single-user. Use HTTPS and appropriate
   network protections when exposing it.
 
+## Dependency updates
+- Keep dependency versions centralized in the root pnpm catalog in pnpm-workspace.yaml; package manifests should continue using catalog:.
+- Transitive dependency updates need extra care: pnpm update may leave them unchanged. Inspect pnpm why <package> and parent semver ranges before choosing a lockfile update or targeted override. Review audit-related minimumReleaseAgeExclude changes as well.
+
+## Version updates
+- For packages intended for release (`gb-items-db` and `gb-printer-web`), use
+  the appropriate semver increment. Routine fixes should use patch bumps;
+  reserve minor and major bumps for intentional compatibility changes.
+- `gb-items-source` and `gb-printer-schemas` are private workspace packages
+  loaded through pnpm's monorepo links and normally do not need version bumps
+  for internal changes.
+- Leave the private root monorepo manifest unchanged.
+- Suggest a commit message in the form of `gb-items-db version x.x.x
+gb-printer-web version x.x.x`
+
 ## References
 
 - [Root README](README.md)
