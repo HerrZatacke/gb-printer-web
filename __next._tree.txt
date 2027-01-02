@@ -2,4 +2,4 @@
 :HL["/gb-printer-web/_next/static/chunks/3z5noi54y1a2d.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"(pages)","h":96,"c":"$Q2"}]]
-0:{"b":"LI6J-csz8hiyiWybg2wVa","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"nEkvXaLd7iOT6O8gasVW2","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
