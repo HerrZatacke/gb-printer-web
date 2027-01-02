@@ -55,6 +55,7 @@ export const load = async (
     const queryClient = getQueryClient();
     const binaryImage = await queryClient.fetchQuery(binaryImageByHashQueryOptions(dataHash));
 
+
     if (!binaryImage) {
       throw new Error('missing binary imagedata');
     }
